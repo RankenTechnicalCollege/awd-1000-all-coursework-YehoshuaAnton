@@ -1,4 +1,4 @@
-#!"D:\xampp\perl\bin\perl.exe"
+#!"C:\xampp\perl\bin\perl.exe"
 
 #Confirm that perl is located in the /usr/bin/perl folder
 #of your Web server
@@ -6,6 +6,8 @@
 #All perl scripts should use strict
 use strict;
 
+# CGI: Common Gateway Interface
+# Handles HTTP headers, queries, forms, cookies, and files for scripts
 use CGI;
 my $cgi_object = new CGI();
 
