@@ -1,10 +1,7 @@
 ﻿using System.Runtime.InteropServices;
 
 namespace Poker {
-	internal class PokerDeck {
-		public static readonly string[] Suits = ["Spades", "Hearts", "Clubs", "Diamonds"];
-		public static readonly string[] Ranks = ["Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Jack", "Queen", "King", "Ace"];
-		public static readonly int[] Values = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+	internal class PokerDeck(string suit, string rank, int value) : PokerCard(suit, rank, value){
 		public static List<PokerCard> deck = [];
 
 		// Method to loop through the arrays and create a 52 card deck
