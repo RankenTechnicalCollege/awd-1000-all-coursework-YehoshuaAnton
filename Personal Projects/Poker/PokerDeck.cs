@@ -1,11 +1,18 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace Poker {
-	internal class PokerDeck(string suit, string rank, int value) : PokerCard(suit, rank, value){
-		public static List<PokerCard> deck = [];
+	internal class PokerDeck : PokerCard{
+		public static List<PokerCard> Deck { get; set; }
 
-		// Method to loop through the arrays and create a 52 card deck
-		public static List<PokerCard> CreateDeck(List<PokerCard> deck, string[] suits, string[] ranks, int[] values) {
+		public PokerDeck(List<PokerCard> deck, string suit, string rank, int value) : base(suit, rank, value) {
+			Deck = deck;
+			CreateDeck(Suits, Ranks, Values);
+		}
+
+		// Method to loop through the arrays and return a 52 card deck
+		public static List<PokerCard> CreateDeck(string[] suits, string[] ranks, int[] values) {
+			List<PokerCard> deck = [];
 			for (int i = 0; i < suits.Length; i++) {
 				for (int j = 0; j < ranks.Length; j++) {
 					deck.Add(new PokerCard(suits[i], ranks[j], values[j]));
