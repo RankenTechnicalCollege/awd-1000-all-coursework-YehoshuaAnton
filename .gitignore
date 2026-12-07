@@ -1,4 +1,5 @@
 #Ignore batch file used for adding, committing, and pushing
+
 *.bat
 
 ## Ignore Visual Studio temporary files, build results, and
