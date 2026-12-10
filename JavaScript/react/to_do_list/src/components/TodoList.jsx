@@ -1,6 +1,6 @@
 import { useState } from "react"
 import TodoForm from "./TodoForm";
-import Todo from "./todo";
+import Todo from "./Todo";
 
 const TodoList = () => {
   const [todos, setTodos] = useState([]);
