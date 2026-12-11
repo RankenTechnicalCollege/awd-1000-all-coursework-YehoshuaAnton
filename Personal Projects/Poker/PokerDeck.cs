@@ -29,7 +29,7 @@
 			}
 			// Empty the original stack and push the now shuffled array back in
 			deck.Clear();
-			foreach(PokerCard card in cards) {
+			foreach (PokerCard card in cards) {
 				deck.Push(card);
 			}
 			return deck;
