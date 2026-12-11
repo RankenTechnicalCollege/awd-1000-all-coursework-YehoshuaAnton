@@ -5,10 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <script src="./upvote_downvote.js" defer></script>
     <title>Upvote/Downvote</title>
   </head>
 
   <body>
-    
+    <h2>Product Reviews</h2>
+    <label>Upvote:
+      <button type="button" class="btn btn-success" id="upvote-button">Upvote</button>
+    </label>
+    <p id="upvotes"></p>
+    <label>Downvote:
+      <button type="button" class="btn btn-danger" id="downvote-button">Downvote</button>
+    </label>
+    <p id="downvotes"></p>
+    <h4>Total votes: <span id="total-votes"></span></h4>
   </body>
 </html>

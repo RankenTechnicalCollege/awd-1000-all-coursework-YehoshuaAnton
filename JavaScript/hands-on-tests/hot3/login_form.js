@@ -5,7 +5,8 @@
     messageBox = document.getElementById("message");
   let login;
 
-  submitButton.addEventListener("click", () => {
+  submitButton.addEventListener(("click"), e => {
+    e.preventDefault();
     try {
       if (inputEmail.value === "admin@example.com" && inputPassword.value === "password") {
         login = true;
@@ -20,6 +21,8 @@
     } catch (error) {
       messageBox.className = login ? "text-success" : "text-danger";
       messageBox.textContent = error;
+      inputEmail.value = "";
+      inputPassword.value = "";
     }
   });
 })();
