@@ -2,7 +2,7 @@
 
 namespace Poker {
 	// Primary constructor for the PokerCard class that takes a suit, rank, and, value (string, string, int)
-	internal class PokerCard (string suit, string rank, int value) {
+	internal class PokerCard(string suit, string rank, int value) {
 		public string Suit { get; init; } = suit;
 		public string Rank { get; init; } = rank;
 		public int Value { get; init; } = value;
@@ -23,30 +23,30 @@ namespace Poker {
 				case "Six":
 				case "Ten":
 				case "Ace":
-					cardTemplate.AppendLine($"|  {Rank}   |");				// Create a StringBuilder to override PokerCard's ToString method to make a visual "card"
-					break;																						//
-				case "Four":																				// +--------+
-				case "Five":																				// |        |
-				case "Nine":																				// | {Rank} |
-				case "Jack":																				// |        |
-				case "King":																				// |   of   |
-					cardTemplate.AppendLine($"|  {Rank}  |");					// |        |
-					break;																						// | {Suit} |
-				case "Three":																				// |        |
-				case "Seven":																				// +--------+
-				case "Eight":																				//
-				case "Queen":																				// Problem is, all cards now show on new lines
-					cardTemplate.AppendLine($"| {Rank}  |");					// Looking for something like this:
-					break;																						//
-			}																											// +--------+ +--------+ +--------+ +--------+ +--------+
-			cardTemplate.AppendLine("|        |");								// |        | |        | |        | |        | |        |
-			cardTemplate.AppendLine("|   of   |");								// | {Rank} | | {Rank} | | {Rank} | | {Rank} | | {Rank} |
-			cardTemplate.AppendLine("|        |");								// |        | |        | |        | |        | |        |
-			switch (Suit) {																				// |   of   | |   of   | |   of   | |   of   | |   of   |
-				case "Clubs":																				// |        | |        | |        | |        | |        |
-					cardTemplate.AppendLine($"| {Suit}  |");					// | {Suit} | | {Suit} | | {Suit} | | {Suit} | | {Suit} |
-					break;																						// |        | |        | |        | |        | |        |
-				case "Spades":																			// +--------+ +--------+ +--------+ +--------+ +--------+
+					cardTemplate.AppendLine($"|  {Rank}   |");                  // Create a StringBuilder to override PokerCard's ToString method to make a visual "card"
+					break;                                                      //
+				case "Four":                                                  // +--------+
+				case "Five":                                                  // |        |
+				case "Nine":                                                  // | {Rank} |
+				case "Jack":                                                  // |        |
+				case "King":                                                  // |   of   |
+					cardTemplate.AppendLine($"|  {Rank}  |");                   // |        |
+					break;                                                      // | {Suit} |
+				case "Three":                                                 // |        |
+				case "Seven":                                                 // +--------+
+				case "Eight":                                                 //
+				case "Queen":                                                 // Problem is, all cards now show on new lines
+					cardTemplate.AppendLine($"| {Rank}  |");                    // Looking for something like this:
+					break;                                                      //
+			}                                                               // +--------+ +--------+ +--------+ +--------+ +--------+
+			cardTemplate.AppendLine("|        |");                          // |        | |        | |        | |        | |        |
+			cardTemplate.AppendLine("|   of   |");                          // | {Rank} | | {Rank} | | {Rank} | | {Rank} | | {Rank} |
+			cardTemplate.AppendLine("|        |");                          // |        | |        | |        | |        | |        |
+			switch (Suit) {                                                 // |   of   | |   of   | |   of   | |   of   | |   of   |
+				case "Clubs":                                                 // |        | |        | |        | |        | |        |
+					cardTemplate.AppendLine($"| {Suit}  |");                    // | {Suit} | | {Suit} | | {Suit} | | {Suit} | | {Suit} |
+					break;                                                      // |        | |        | |        | |        | |        |
+				case "Spades":                                                // +--------+ +--------+ +--------+ +--------+ +--------+
 				case "Hearts":
 					cardTemplate.AppendLine($"| {Suit} |");
 					break;
