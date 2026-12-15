@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { nanoid } from "nanoid";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPlusCircle } from "@fortawesome/free-solid-svg-icons";
+import "./AddStudent.css";
 
 const AddStudent = (props) => {
     const [firstName, setFirstName] = useState("");
@@ -19,13 +22,14 @@ const AddStudent = (props) => {
             lastName: lastName,
             email: email,
             image: URL.createObjectURL(selectedFile),
-            gradYear: gradYear
+            gradYear: parseInt(gradYear)
         };
         props.addStudent(newStudent);
     };
 
     return (
-        <div className="row mt-5">
+        <div id="add-student" className="row mt-5">
+            <h3>Add Student</h3>
             <div className="col-md-2">
                 <label className="form-label">First Name:
                     <input type="text" className="form-control" id="firstName" name="firstName" placeholder="First Name" onChange={e => setFirstName(e.currentTarget.value)} value={firstName} />
@@ -52,7 +56,7 @@ const AddStudent = (props) => {
                 </label>
             </div>
             <div className="col-md-2">
-                <button type="button" className="btn btn-lg btn-success" id="buttonAdd" onClick={doStuff}>Add Student</button>
+                <button type="button" className="btn btn-success" id="buttonAdd" onClick={doStuff}>Add Student <FontAwesomeIcon icon={faPlusCircle}></FontAwesomeIcon></button>
             </div>
         </div>
     )

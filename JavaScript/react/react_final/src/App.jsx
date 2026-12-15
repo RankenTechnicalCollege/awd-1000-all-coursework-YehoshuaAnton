@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
 import { nanoid } from "nanoid";
 import _ from "lodash";
+import AddStudent from "./components/AddStudent";
+import Student from "./components/Student";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faSearch } from "@fortawesome/free-solid-svg-icons";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
-import AddStudent from "./AddStudent";
 
 function App() {
   const [allStudents, setAllStudents] = useState(null);
@@ -12,17 +15,25 @@ function App() {
   const [gradYear, setGradYear] = useState("");
 
   useEffect(() => {
-    saveStudents(students);
+    const studentsLocalStorage = localStorage.getItem("students");
+    if (studentsLocalStorage) {
+      saveStudents(JSON.parse(studentsLocalStorage));
+    } else {
+      saveStudents(students);
+    }
   }, []);
 
   const saveStudents = students => {
     setAllStudents(students);
-    setSearchResults(students)
+    setSearchResults(students);
+    if (localStorage) {
+      localStorage.setItem("students", JSON.stringify(students))
+    }
   }
 
   const addStudent = newStudent => {
     const updatedStudents = [...allStudents, newStudent];
-    setAllStudents(updatedStudents);
+    saveStudents(updatedStudents);
   }
 
   const searchStudents = () => {
@@ -48,6 +59,16 @@ function App() {
     } else {
       setSearchResults(allStudents);
     }
+  }
+
+  const removeStudent = studentToDelete => {
+    const updatedStudentArray = allStudents.filter(student => student.id !== studentToDelete.id);
+    saveStudents(updatedStudentArray);
+  }
+
+  const updateStudent = updatedStudent => {
+    const updatedStudentArray = allStudents.map(student => student.id === updatedStudent.id ? { ...student, ...updatedStudent } : student);
+    saveStudents(updatedStudentArray);
   }
 
   const students = [{
@@ -124,24 +145,17 @@ function App() {
 
   return (
     <div className="container">
-      <div className="row">
+      <div id="all-students" className="row">
+        <h3>Students</h3>
         {searchResults && searchResults.map(student => (
           <div className="col-md-2" key={student.id}>
-            <div className="card">
-              <img src={student.image} alt="Student" className="card-image-top mx-auto" />
-              <ul className="list-group list-group-flush">
-                <li className="list-group-item text-center">{student.firstName}</li>
-                <li className="list-group-item text-center">{student.lastName}</li>
-                <li className="list-group-item text-center">{student.email}</li>
-                <li className="list-group-item text-center">{student.gradYear}</li>
-              </ul>
-            </div>
+            <Student student={student} removeStudent={removeStudent} updateStudent={updateStudent} />
           </div>
         ))}
       </div>
-      {/* {!allStudents && <button type="button" className="btn btn-lg btn-success" onClick={() => setAllStudents(students)}>Save Students</button>} */}
       {<AddStudent addStudent={addStudent} />}
-      <div className="row mt-4">
+      <div id="search-students" className="row mt-4">
+        <h3>Search</h3>
         <div className="col mt-4">
           <label>Search by First or Last Name:
             <input type="text" name="" id="" className="form-control" placeholder="Search by First or Last Name" onChange={e => { setKeywords(e.currentTarget.value) }} value={keywords} />
@@ -159,7 +173,7 @@ function App() {
           </select>
         </div>
         <div className="col-md-4">
-          <button type="button" className="btn btn-primary" onClick={searchStudents}>Search Students</button>
+          <button type="button" className="btn btn-primary" onClick={searchStudents}>Search Students <FontAwesomeIcon icon={faSearch}></FontAwesomeIcon></button>
         </div>
       </div>
     </div>
