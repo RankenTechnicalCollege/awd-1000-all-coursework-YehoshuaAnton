@@ -3,5 +3,6 @@
     "BOARDSIZE",
     "HITCOUNT",
     "TURNCOUNT"
-  ]
+  ],
+  "editor.wordWrap": "on"
 }

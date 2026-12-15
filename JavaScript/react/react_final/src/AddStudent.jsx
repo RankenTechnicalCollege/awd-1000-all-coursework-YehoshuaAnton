@@ -6,6 +6,7 @@ const AddStudent = (props) => {
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [selectedFile, setSelectedFile] = useState();
+    const [gradYear, setGradYear] = useState("");
 
     const imageUpdate = e => {
         setSelectedFile(e.target.files[0]);
@@ -17,13 +18,14 @@ const AddStudent = (props) => {
             firstName: firstName,
             lastName: lastName,
             email: email,
-            image: URL.createObjectURL(selectedFile)
+            image: URL.createObjectURL(selectedFile),
+            gradYear: gradYear
         };
         props.addStudent(newStudent);
     };
 
     return (
-        <div className="row">
+        <div className="row mt-5">
             <div className="col-md-2">
                 <label className="form-label">First Name:
                     <input type="text" className="form-control" id="firstName" name="firstName" placeholder="First Name" onChange={e => setFirstName(e.currentTarget.value)} value={firstName} />
@@ -44,7 +46,12 @@ const AddStudent = (props) => {
                     <input type="file" className="form-control" id="file-upload" name="file-upload" onChange={imageUpdate} />
                 </label>
             </div>
-            <div className="col-md-4">
+            <div className="col-md-2">
+                <label className="form-label">Graduation Year:
+                    <input type="text" className="form-control" id="gradYear" name="gradYear" placeholder="Graduation Year" onChange={e => setGradYear(e.currentTarget.value)} value={gradYear} />
+                </label>
+            </div>
+            <div className="col-md-2">
                 <button type="button" className="btn btn-lg btn-success" id="buttonAdd" onClick={doStuff}>Add Student</button>
             </div>
         </div>
