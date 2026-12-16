@@ -44,7 +44,7 @@ function App() {
     if (gradYear) {
       keywordsArray.push(gradYear.toString());
     }
-    if (keywordsArray.length < 0) {
+    if (keywordsArray.length > 0) {
       const searchResults = allStudents.filter(student => {
         for (const word of keywordsArray) {
           if (student.firstName.toLowerCase().includes(word) ||
@@ -165,7 +165,7 @@ function App() {
           <select className="form-select" value={gradYear} onChange={e => setGradYear(e.currentTarget.value)}>
             <option value="">Select Year</option>
             {_.chain(allStudents)
-              .map(student => { student.gradYear })
+              .map(student => student.gradYear)
               .sort()
               .uniq()
               .map(year => (<option key={year} value={year}>{year}</option>))
